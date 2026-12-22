@@ -22,13 +22,14 @@ Mean Time to Resolve - 120 minutes to 15 minutes.
 
 ## Goals for v1
 
-- Engineer receives alerts on Teams, Slack or Telegram 
-- In the alert, engineer receives a link to a suggested fix from past incidents or from runbooks
+- Engineer receives alerts on Telegram with a link to a suggested fix from runbooks
 - Alert is displayed on a web page, while awaiting for approval
-- Engineer is able to appove or deny fix 
-- After a fix is approved, it creates a task on Jira
+- Engineer is able to approve or deny fix
+- After approval, the app creates a Jira task with the incident, the approved fix and the approver. The on-call engineer applies the fix.
+- If denied, the reviewer must write a comment and the alert stays open
 
 ## Non-goals for v1
 
 - Engineers will receive a production ready application in 1 month
 - Engineers are able to use the app as a chatbot (e.g. ask different questions)
+- The app does not apply fixes itself
