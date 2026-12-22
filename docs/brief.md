@@ -1,4 +1,4 @@
-# Interview with the customer
+# Customer brief: On-call Assistant
 
 ## About the customer
 
@@ -14,22 +14,20 @@ To create an virtual assistant to monitor the alerts. When received, it reads th
 
 ## How fast should the assistant react (MTTA)?
 
-Mean Time to Acknowledge - 5 minutes.
+Mean Time to Acknowledge - Reduce from 30 minutes to 5 minutes.
 
 ## How fast an incident should be fixed (MTTR)?
 
-Mean Time to Resolve - 15 minutes.
+Mean Time to Resolve - 120 minutes to 15 minutes.
 
 ## Goals for v1
 
-Create Python app for monitoring the alerts
-Build LLM on top to search for and suggest fixes for incidents
-Alerting system when the fix is ready and awaits for approval (Teams, Slack or Telegram)
-The assistant app should notify/send alert with a suggested fix within 1 minute after Monitoring system alerts 
+- Engineer receives alerts on Teams, Slack or Telegram 
+- In the alert, engineer receives a link to a suggested fix from past incidents or from runbooks
+- Alert is displayed on a web page, while awaiting for approval
+- Engineer is able to appove or deny fix 
 
 ## Non-goals for v1
 
-Production ready app during first 1 month
-Chatbot to talk to (e.g. to look for a solution by someone's initiative)
-AI agent that applies fixes
-
+- Engineers will receive a production ready application in 1 month
+- Engineers are able to use the app as a chatbot (e.g. ask different questions)
