@@ -9,12 +9,12 @@
 
 ### go to ~/projects
 ```bash
-mkdir -p ~/projects/
+mkdir -p ~/projects/ && cd ~/projects/
 ```
 
 ### clone repo 
 ```bash
-git clone git@github.com:nourda/oncall-assistant.git
+git clone https://github.com/nourda/oncall-assistant.git
 ```
 
 ### cd into the folder
@@ -23,8 +23,9 @@ git clone git@github.com:nourda/oncall-assistant.git
 cd ~/projects/oncall-assistant
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install -e .
 
-# check it, it should with .env/bin/activate
+# check it, it should with .venv/bin/python
 which python
 
 ```
