@@ -26,6 +26,7 @@ Mean Time to Resolve - 120 minutes to 15 minutes.
 - In the alert, engineer receives a link to a suggested fix from past incidents or from runbooks
 - Alert is displayed on a web page, while awaiting for approval
 - Engineer is able to appove or deny fix 
+- After a fix is approved, it creates a task on Jira
 
 ## Non-goals for v1
 
