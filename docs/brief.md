@@ -2,34 +2,37 @@
 
 ## About the customer
 
-The client has an online shop with a few services. It serves 100-1000 users a day.
+The client runs an online shop with a few services. It serves 100-1000 users a day.
 
 ## Problem
 
-On-call team are working in one time-zone. Not enough budget to hire from a different time zone. Even if someone is alerted, they can't find the fixes without communicating with others, who know the fixes, but not available.
+The on-call team works in one time zone, and there is no budget to hire in another. When an alert fires at night, the engineer on call often can't fix it alone, because the people who know the fix are not available.
 
 ## Solution
 
-To create an virtual assistant to monitor the alerts. When received, it reads the logs, searches for a possible cause in runbooks and suggests a fix. The engineers are notified using Team/Slack/Telegram (to be decided). The fix waits for a human approval on a web app.
+A virtual assistant that receives alerts from the monitoring system. For each alert, it reads the logs, searches the runbooks for a likely cause and suggests a fix. The engineer is notified on Telegram and approves or denies the fix on a web page.
 
-## How fast should the assistant react (MTTA)?
+## Success metric
 
-Mean Time to Acknowledge - Reduce from 30 minutes to 5 minutes.
+**Reduce Mean Time to Resolve (MTTR) from 120 to 15 minutes.**
 
-## How fast an incident should be fixed (MTTR)?
+Supporting targets:
 
-Mean Time to Resolve - 120 minutes to 15 minutes.
+- The suggested fix arrives within 1 minute of the alert
+- An engineer acknowledges the alert within 5 minutes, down from 30 (MTTA)
+
+The starting values are assumptions, to be confirmed with the customer's incident history.
 
 ## Goals for v1
 
-- Engineer receives alerts on Telegram with a link to a suggested fix from runbooks
-- Alert is displayed on a web page, while awaiting for approval
-- Engineer is able to approve or deny fix
-- After approval, the app creates a Jira task with the incident, the approved fix and the approver. The on-call engineer applies the fix.
-- If denied, the reviewer must write a comment and the alert stays open
+- The engineer receives a Telegram message with the suggested fix and a link to the runbook
+- The alert is shown on a web page while it is awaiting approval
+- The engineer can approve or deny the fix
+- After approval, the app creates a Jira task with the incident, the approved fix and the approver, and the on-call engineer applies the fix
+- If the fix is denied, the engineer must write a comment and the alert stays open
 
 ## Non-goals for v1
 
-- Engineers will receive a production ready application in 1 month
-- Engineers are able to use the app as a chatbot (e.g. ask different questions)
-- The app does not apply fixes itself
+- Production-ready in the first month
+- A chatbot for open questions
+- Applying fixes automatically
