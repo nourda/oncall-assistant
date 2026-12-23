@@ -1,31 +1,25 @@
 # On-call Assistant
 
-# Python application, which after receiving an alert, reads the logs and searches the runbooks, suggest fixes and waits for an approval from a person on web.
+Helps on-call engineers fix incidents faster. When an alert arrives, it reads the logs, searches the runbooks, suggests a fix and waits for the engineer to approve it on a web page.
 
-# in development...
+**Status:** in development. Only the project setup and design exist so far.
+
+![Architecture](docs/architecture.svg)
+
+- [Customer brief](docs/brief.md)
+- [Architecture](docs/architecture.md)
+- [Decisions](docs/adr/)
 
 ## Setup
 
+You need Git and Python 3.12 or newer.
 
-### go to ~/projects
-```bash
-mkdir -p ~/projects/ && cd ~/projects/
-```
-
-### clone repo 
 ```bash
 git clone https://github.com/nourda/oncall-assistant.git
-```
-
-### cd into the folder
-
-```bash
-cd ~/projects/oncall-assistant
+cd oncall-assistant
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-
-# check it, it should with .venv/bin/python
-which python
-
 ```
+
+To check it, run `which python`. The path should end with `.venv/bin/python`.
