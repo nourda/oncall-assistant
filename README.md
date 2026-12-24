@@ -2,7 +2,7 @@
 
 Helps on-call engineers fix incidents faster. When an alert arrives, it reads the logs, searches the runbooks, suggests a fix and waits for the engineer to approve it on a web page.
 
-**Status:** in development. Only the project setup and design exist so far.
+**Status:** in development. Basic API runs now.
 
 ![Architecture](docs/architecture.svg)
 
