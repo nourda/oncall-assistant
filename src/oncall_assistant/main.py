@@ -1,17 +1,24 @@
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from fastapi import FastAPI
+from pydantic_settings import BaseSettings
 
+class Settings(BaseSettings):
+    app_name: str = "On-Call Assistant API"
+
+settings = Settings()
 app = FastAPI()
 
 
 @app.get("/")
 async def root():
-	return {"message": "Hello from FastAPI!!!"}
+    return {
+        "message": "Hello from FastAPI!!!",
+        "app_name": settings.app_name
+    }
 
 @app.get("/health")
 def healthcheck():
-	return {"status": "alive"}
+    return {"status": "alive"}
 
-@app.get("/raedy")
+@app.get("/ready")
 def ready():
-	return {"ready": True}
+    return {"ready": True}

@@ -19,7 +19,8 @@ git clone https://github.com/nourda/oncall-assistant.git
 cd oncall-assistant
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python -m pip install -e ".[dev]"
+uvicorn main:app --reload --port 8080
 ```
 
 To check it, run `which python`. The path should end with `.venv/bin/python`.
